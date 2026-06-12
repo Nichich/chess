@@ -1,0 +1,249 @@
+/*
+  стили по БЭМ:
+  блоки — page, game, board, panel, button
+  элементы — через __ (board__cell, panel__status)
+  модификаторы — через -- (board__cell--light, panel__turn--white)
+  селекторы только по классам, без тегов и id — так блоки не зависят друг от друга
+*/
+
+:root {
+  --color-light: #eee9d8;
+  --color-dark: #6b8e5a;
+  --color-bg: #1f242b;
+  --color-panel: #2b3138;
+  --color-accent: #f0b323;
+  --color-text: #f3f3f0;
+  --color-selected: #f7ec74;
+  --color-move: rgba(40, 40, 40, 0.35);
+  --color-capture: rgba(214, 64, 64, 0.65);
+  --color-check: #e74c3c;
+  --color-last: rgba(240, 179, 35, 0.45);
+  --board-size: min(82vw, 560px);
+}
+
+* { box-sizing: border-box; }
+
+/* ===== Блок page ===== */
+.page {
+  margin: 0;
+  min-height: 100vh;
+  font-family: "Segoe UI", Roboto, system-ui, sans-serif;
+  color: var(--color-text);
+  background: radial-gradient(circle at top, #2c333c, var(--color-bg));
+  display: flex;
+  justify-content: center;
+  padding: 24px 16px;
+}
+
+/* ===== Блок game ===== */
+.game {
+  width: 100%;
+  max-width: 920px;
+  text-align: center;
+}
+
+.game__title {
+  margin: 0;
+  font-size: clamp(28px, 5vw, 44px);
+  letter-spacing: 1px;
+}
+
+.game__title-accent { color: var(--color-accent); }
+
+.game__subtitle {
+  margin: 6px 0 24px;
+  color: #aab2bd;
+  font-size: 14px;
+}
+
+.game__layout {
+  display: flex;
+  gap: 28px;
+  justify-content: center;
+  align-items: flex-start;
+  flex-wrap: wrap;
+}
+
+.game__footer {
+  margin-top: 28px;
+  color: #7c858f;
+  font-size: 12px;
+}
+
+/* ===== Блок board ===== */
+.board {
+  display: grid;
+  grid-template-columns: repeat(8, 1fr);
+  grid-template-rows: repeat(8, 1fr);
+  width: var(--board-size);
+  height: var(--board-size);
+  border: 6px solid #3b2f23;
+  border-radius: 8px;
+  overflow: hidden;
+  box-shadow: 0 18px 40px rgba(0, 0, 0, 0.45);
+}
+
+.board__cell {
+  position: relative;
+  border: none;
+  margin: 0;
+  padding: 0;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: calc(var(--board-size) / 11);
+  line-height: 1;
+  transition: background-color 0.15s ease;
+}
+
+.board__cell--light { background-color: var(--color-light); }
+.board__cell--dark { background-color: var(--color-dark); }
+
+.board__cell--last { box-shadow: inset 0 0 0 9999px var(--color-last); }
+
+.board__cell--selected {
+  box-shadow: inset 0 0 0 4px var(--color-selected);
+}
+
+/* Точка-подсказка для хода на пустую клетку. */
+.board__cell--move::after {
+  content: "";
+  position: absolute;
+  width: 26%;
+  height: 26%;
+  border-radius: 50%;
+  background: var(--color-move);
+}
+
+/* Кольцо-подсказка для взятия. */
+.board__cell--capture::before {
+  content: "";
+  position: absolute;
+  inset: 8%;
+  border: 4px solid var(--color-capture);
+  border-radius: 50%;
+}
+
+.board__cell--check {
+  background-color: var(--color-check) !important;
+  animation: board-check-pulse 0.8s ease-in-out infinite alternate;
+}
+
+@keyframes board-check-pulse {
+  from { box-shadow: inset 0 0 0 4px rgba(255, 255, 255, 0.4); }
+  to { box-shadow: inset 0 0 12px 4px rgba(255, 0, 0, 0.6); }
+}
+
+.board__piece {
+  position: relative;
+  z-index: 1;
+  user-select: none;
+  pointer-events: none;
+}
+
+.board__piece--white {
+  color: #fbfbf7;
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.7), 0 0 1px #000;
+}
+
+.board__piece--black {
+  color: #1a1a1a;
+  text-shadow: 0 1px 1px rgba(255, 255, 255, 0.25);
+}
+
+/* ===== Блок panel ===== */
+.panel {
+  width: 260px;
+  background: var(--color-panel);
+  border-radius: 12px;
+  padding: 20px;
+  text-align: left;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.35);
+}
+
+.panel__row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 12px;
+}
+
+.panel__label {
+  font-size: 13px;
+  color: #9aa3ad;
+}
+
+.panel__turn {
+  font-weight: 700;
+  padding: 2px 10px;
+  border-radius: 6px;
+}
+
+.panel__turn--white { background: #f3f3f0; color: #1a1a1a; }
+.panel__turn--black { background: #1a1a1a; color: #f3f3f0; }
+
+.panel__status {
+  margin: 0 0 16px;
+  padding: 10px 12px;
+  background: rgba(0, 0, 0, 0.25);
+  border-left: 3px solid var(--color-accent);
+  border-radius: 6px;
+  font-size: 15px;
+  min-height: 42px;
+}
+
+.panel__captured {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-bottom: 16px;
+}
+
+.panel__captured-group {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.panel__captured-list {
+  font-size: 22px;
+  min-height: 26px;
+  letter-spacing: 2px;
+}
+
+.panel__hints {
+  margin: 16px 0 0;
+  padding-left: 18px;
+  color: #9aa3ad;
+  font-size: 12px;
+  line-height: 1.5;
+}
+
+.panel__hint { margin-bottom: 4px; }
+
+/* ===== Блок button ===== */
+.button {
+  width: 100%;
+  border: none;
+  border-radius: 8px;
+  padding: 12px 16px;
+  font-size: 15px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: transform 0.1s ease, background-color 0.15s ease;
+}
+
+.button--reset {
+  background: var(--color-accent);
+  color: #2b2410;
+}
+
+.button--reset:hover { background: #ffc845; }
+.button--reset:active { transform: scale(0.97); }
+
+/* Адаптивность: на узких экранах панель уходит под доску. */
+@media (max-width: 720px) {
+  .game__layout { flex-direction: column; align-items: center; }
+  .panel { width: var(--board-size); }
+}

@@ -1,0 +1,11 @@
+{
+  "name": "chess-online",
+  "version": "1.0.0",
+  "description": "Онлайн-шахматы на чистом JS с применением БЭМ, ООП и SOLID",
+  "type": "module",
+  "scripts": {
+    "start": "npx serve .",
+    "test": "node test/engine.test.js"
+  },
+  "license": "MIT"
+}

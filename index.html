@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Шахматы онлайн</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body class="page">
+  <!-- разметка по БЭМ: блоки (page, game, board, panel, button),
+       элементы через __ и модификаторы через -- -->
+
+  <main class="game">
+    <h1 class="game__title">Шахматы <span class="game__title-accent">онлайн</span></h1>
+    <p class="game__subtitle">Игра на двоих за одним устройством. БЭМ · ООП · SOLID</p>
+
+    <div class="game__layout">
+      <!-- сюда js рисует доску -->
+      <section class="board" id="board" aria-label="Шахматная доска"></section>
+
+      <!-- панель справа -->
+      <aside class="panel">
+        <div class="panel__row">
+          <span class="panel__label">Ход:</span>
+          <span class="panel__turn panel__turn--white" id="turn">Белые</span>
+        </div>
+
+        <p class="panel__status" id="status">Ход: Белые</p>
+
+        <div class="panel__captured">
+          <div class="panel__captured-group">
+            <span class="panel__label">Белые забрали:</span>
+            <span class="panel__captured-list" id="captured-white"></span>
+          </div>
+          <div class="panel__captured-group">
+            <span class="panel__label">Чёрные забрали:</span>
+            <span class="panel__captured-list" id="captured-black"></span>
+          </div>
+        </div>
+
+        <button class="button button--reset" id="reset" type="button">Новая партия</button>
+
+        <ul class="panel__hints">
+          <li class="panel__hint">Кликните по фигуре, затем по подсвеченной клетке.</li>
+          <li class="panel__hint">Поддержаны рокировка, взятие на проходе, превращение пешки.</li>
+          <li class="panel__hint">Определяются шах, мат и пат.</li>
+        </ul>
+      </aside>
+    </div>
+
+    <footer class="game__footer">
+      Контрольная точка по архитектуре · методология БЭМ
+    </footer>
+  </main>
+
+  <script type="module" src="js/main.js"></script>
+</body>
+</html>
